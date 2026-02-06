@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uk" dir="ltr">
+<head>
+    //= details/head.html
+</head>
+<body>
+//= details/header.html
+<main>
+
+    <!--  сторінка лоббі  -->
+    <section class="lobby">
+        <div class="container">
+            <div class="lobby__cont">
+                <div class="lobby__top">
+                    <h1 class="subttl">insights that move markets</h1>
+                    <div class="lobby__filters">
+                        <form action="">
+                            <div class="lobby__filter">
+                                <ul class="case-slider__list">
+                                    <li>
+                                        <label for="productall">
+                                            <input class="allselect_customer" type="checkbox" id="productall"
+                                                   name="product[]" value="">
+                                            <span>All </span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label for="case_studies_cat_541">
+                                            <input type="checkbox" class="filter_story" value="541"
+                                                   id="case_studies_cat_541"
+                                                   name="product[]">
+                                            <span>Cybersecurity</span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label for="case_studies_cat_542">
+                                            <input type="checkbox" class="filter_story" value="542"
+                                                   id="case_studies_cat_542"
+                                                   name="product[]">
+                                            <span>Data Infrastructure</span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label for="case_studies_cat_543">
+                                            <input type="checkbox" class="filter_story" value="543"
+                                                   id="case_studies_cat_543"
+                                                   name="product[]">
+                                            <span>AI & Machine Learning</span>
+                                        </label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </form>
+
+                        <script>
+                            let allCustFilters = [...document.querySelectorAll('.lobby__filter')];
+
+                            function controlCustFilters() {
+                                if (allCustFilters.length) {
+
+                                    allCustFilters.forEach((filt, k) => {
+                                        let filters = [...filt.querySelectorAll('.case-slider__list input')];
+                                        let selectedNumber = 0;
+
+                                        for (let q = 0; q < filters.length; q++) {
+                                            if (filters[q].checked === true) {
+                                                if (q === 0) {
+                                                    console.log(q);
+                                                    selectedNumber = filters.length - 1;
+                                                    break;
+                                                } else {
+                                                    console.log(q);
+                                                    selectedNumber += 1;
+                                                }
+                                            }
+                                        }
+                                        filters.forEach((inp, m) => {
+                                            inp.addEventListener('change', () => {
+                                                if (inp.checked === true) {
+                                                    if (m === 0) {
+
+                                                    } else {
+                                                        console.log('tut');
+                                                        selectedNumber = selectedNumber + 1;
+
+                                                    }
+                                                } else {
+                                                    if (m === 0) {
+                                                        selectedNumber = 0
+                                                    } else {
+                                                        selectedNumber -= 1;
+                                                    }
+                                                    console.log('unchecked');
+                                                }
+                                                selectedNumber = 0;
+                                                for (let q = 0; q < filters.length; q++) {
+                                                    if (filters[q].checked === true) {
+                                                        if (q === 0) {
+                                                            console.log(q);
+                                                            selectedNumber = filters.length - 1;
+                                                            break;
+                                                        } else {
+                                                            console.log(q);
+                                                            selectedNumber += 1;
+                                                        }
+                                                    }
+                                                }
+                                            })
+                                            if (m === 0) {
+
+                                            }
+                                        })
+                                    })
+                                }
+                            }
+
+                            controlCustFilters();
+
+
+                        </script>
+                    </div>
+                </div>
+                <div class="lobby__center">
+                    <div class="lobby__center-slider">
+
+                    </div>
+                    <div class="lobby__list">
+                        <a href="" class="lobby__card">
+                            <div class="lobby__card-wrapper">
+                                <div class="lobby__card-img">
+                                    <div class="img">
+                                        <img src="./img/imgcase.jpg" alt="">
+                                    </div>
+                                </div>
+                                <div class="lobby__card-text">
+                                    <div class="tp">
+                                        <div class="tag">Blogs</div>
+                                        <span class="name">Why Most Companies Get Go-to-Market Wrong (And What The Bold Guy Reveals)</span>
+                                    </div>
+                                    <div class="bt">
+                                        <span class="name">Roni Dagan</span>
+                                        <p class="date-read">September 15, 2025 | 6 minute read</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                        <!--   показує по 9 -->
+                    </div>
+                    <a href="" class="show-more">Show me more</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--  сторінка лоббі  -->
+</main>
+
+
+//= details/footer.html
+//= details/scripts.html
+</body>
+</html>

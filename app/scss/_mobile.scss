@@ -1,0 +1,33 @@
+@function vw($px-vw, $base-vw: 390px) {
+    @return ($px-vw * 100vw) / $base-vw
+}
+
+@media screen and (max-width: 767px) {
+    body, html {
+        font-size: vw(20px);
+
+        p, li, a {
+            font-size: 0.8rem;
+        }
+    }
+    .container {
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+    .title {
+        font-size: 2.8rem;
+    }
+    .subttl {
+        font-size: 2.4rem;
+    }
+    .marquee-section {
+        padding-top: 1.5rem;
+
+    }
+    .marq-wrp {
+        padding-bottom: 0.65rem;
+        margin-bottom: 0.2rem;
+    }
+
+}
+

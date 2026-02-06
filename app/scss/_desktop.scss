@@ -1,0 +1,409 @@
+@function vw($px-vw, $base-vw: 1440px) {
+    @return ($px-vw * 100vw) / $base-vw
+}
+
+body, html {
+    @include defaultFont;
+    background: $bg;
+
+    p, li, a {
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 1440px) {
+    body, html {
+        font-size: vw(20px);
+    }
+}
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+    max-width: 63.9rem;
+    padding: 0 1.2rem;
+}
+
+.subttl {
+    @include text(3.65rem, $main-color, 1, 400);
+    font-family: $second-font;
+    letter-spacing: -0.03em;
+
+    strong {
+        font-weight: inherit;
+        color: $main-color;
+        font-family: inherit;
+        letter-spacing: -0.03em;
+    }
+}
+
+
+.title {
+    @include text(3.8rem, $main-color, 1, 400);
+    font-family: $second-font;
+    letter-spacing: -0.03em;
+
+    strong {
+        font-weight: 700;
+        color: $main-color;
+        font-family: inherit;
+        letter-spacing: -0.03em;
+    }
+}
+
+.burger {
+    display: none;
+}
+
+.row-wrap {
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+form {
+    .wpcf7-form-control-wrap {
+        width: 100%;
+        display: inline-block;
+    }
+
+    .wpcf7 {
+        width: 100%;
+    }
+}
+
+.btn {
+    appearance: none;
+    backface-visibility: hidden;
+    cursor: pointer;
+    @include text(0.8rem, $main-color, 1.56, 600);
+    gap: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.65rem 1.5rem 0.45rem;
+    border: 0.1rem solid $main-color;
+    background: $main-color;
+    transition: all 0.4s ease-in-out;
+    border-radius: 0.25rem;
+    background: rgba(255, 255, 255, 0);
+
+    &::after {
+        width: 0.85rem;
+        aspect-ratio: 1 / 1;
+        display: inline-block;
+        content: '';
+        background: url("../img/arrbtn1.png") no-repeat center / 100%;
+        transition: all 0.4s ease-in-out;
+        margin-bottom: 0.2rem;
+    }
+
+    &:hover {
+        background: $green;
+
+        &::after {
+            background: url("../img/arrbtn2.png") no-repeat center / 100%;
+        }
+    }
+
+    &.btn--trans {
+
+
+        &:hover {
+            background: $green;
+        }
+    }
+
+    &.btn--green {
+        border-color: $green;
+        background: $green;
+
+
+        &:hover {
+            background: $green;
+            border-color: $main-color;
+        }
+    }
+
+    &.btn--white {
+        border-color: $main-color;
+        background: #fff;
+
+        &::after {
+            background: url("../img/arrbtn2.png") no-repeat center / 100%;
+        }
+
+
+        &:hover {
+            background: $green;
+            border-color: $main-color;
+        }
+    }
+
+}
+
+.input-row {
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0.4rem;
+
+    .input-wrap {
+        width: calc(50% - 0.2rem);
+    }
+}
+
+.input-wrap {
+    width: 100%;
+    position: relative;
+    display: flex;
+
+
+    input, textarea, select {
+        width: 100%;
+        height: 3.25rem;
+        border-radius: 0;
+        background: rgba(255, 255, 255, 1);
+        border: 1px solid rgba(255, 255, 255, 0);
+        padding: 0.4rem 0.8rem;
+        @include text(1.1rem, $main-color, 1.9, 400);
+
+        &::placeholder {
+            color: #22333B80;
+        }
+    }
+
+    select {
+    }
+
+    textarea {
+        resize: none;
+        height: 3.6rem;
+    }
+
+    label {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+        display: inline-block;
+        width: 100%;
+        transition: all 0.4s ease-in-out;
+        pointer-events: none;
+        @include text(0.8rem, rgba(37, 35, 33, 0.5), 1.6, 400);
+    }
+
+    .wpcf7-form-control-wrap {
+        width: 100%;
+        display: flex;
+    }
+
+    &:has(input.wpcf7-not-valid) {
+        &::before {
+            opacity: 1;
+        }
+
+        input {
+            border-color: #FF0000;
+        }
+
+    }
+
+    .wpcf7-not-valid-tip {
+        display: none;
+    }
+}
+
+
+.dots {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+
+    .single-dot {
+        width: 0.5rem;
+        border-radius: 50%;
+        background: #C0C0C0;
+        border: 1px solid #C0C0C0;
+        aspect-ratio: 1 / 1;
+        cursor: pointer;
+        transition: all 0.4s ease-in-out;
+
+        &:hover, &.active {
+            background: $red;
+            border-color: $red;
+        }
+    }
+}
+
+@keyframes scrolling1 {
+    0% {
+        transform: translateX(0)
+    }
+
+    100% {
+        transform: translateX(calc((-1) * var(--marquee-element-width1) * var(--marquee-elements1)))
+    }
+}
+
+:root {
+    --marquee-width1: 100%;
+    --marquee-height: 20vh;
+    --marquee-elements-displayed1: 1;
+    --marquee-element-width1: calc(var(--marquee-width1) / var(--marquee-elements-displayed1));
+    --marquee-animation-duration1: calc(var(--marquee-elements1) * 15s)
+}
+
+
+.marquee-section {
+    width: 100%;
+    background: linear-gradient(0deg, #E8EAE9 0%, #FFFFFF 100%);
+    padding-top: 1.6rem;
+    @include overFlow;
+
+    .container {
+
+    }
+}
+
+.marq-wrp {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid $main-color;
+    margin-bottom: 2.15rem;
+}
+
+.marq-block {
+    width: 100vw;
+    flex-shrink: 0;
+    display: flex;
+    @include overFlow
+
+}
+
+
+.marq-line {
+    width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    -webkit-animation: scrolling1 var(--marquee-animation-duration1) linear infinite;
+    animation: scrolling1 var(--marquee-animation-duration1) linear infinite;
+
+    &:hover {
+        animation-play-state: paused;
+    }
+
+    div {
+
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: var(--marquee-element-width1);
+
+        .im {
+            width: auto;
+            height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-right: 1rem;
+        }
+    }
+}
+
+.slider-btn {
+    width: 2.5rem;
+    height: 4.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 0.4rem 0.1rem 0.1rem 0.4rem;
+    cursor: pointer;
+    transition: all 0.4s ease-in-out;
+
+    border: 1px solid $main-color;
+
+    &::after {
+        width: 0.6rem;
+        height: 1.15rem;
+        display: inline-block;
+        background: url('data:image/svg+xml,<svg width="12" height="23" viewBox="0 0 12 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.5 22.5L0.500001 11.5L11.5 0.499999" stroke="black" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        background-position: center center;
+        content: '';
+    }
+
+    &:hover {
+        background: $green;
+    }
+
+    &.slider-btn--next {
+        transform: rotate(180deg);
+    }
+}
+
+.socials {
+    display: flex;
+
+    ul {
+        gap: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        li {
+            display: flex;
+
+            a {
+                width: 1.3rem;
+                height: 1.3rem;
+                display: flex;
+                background: $grey;
+                @include mask(var(--ur));
+                transition: all 0.4s ease-in-out;
+
+                &:hover {
+                    background: $green;
+                }
+            }
+        }
+    }
+}
+
+
+.popcopy {
+    position: fixed;
+    left: 50%;
+    top: 100px;
+    background: #fff;
+    border: 1px solid $main-color;
+    border-radius: 0.25rem;
+    padding: 0.5rem 1rem;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.4s ease-in-out;
+    transform: translate(0, -50%);
+
+    p {
+        text-align: center;
+        @include text(1rem, $main-color, 1.4, 500);
+    }
+
+    &.show {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+}
