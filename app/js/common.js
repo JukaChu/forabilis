@@ -253,7 +253,31 @@ $('body').on('click', '.play-btn', function (e) {
 
     }
 });
+let clsSecModal = [...document.querySelectorAll('.modal-window .cls')];
+let backplates = [...document.querySelectorAll('.backplate')];
+if (clsSecModal.length) {
+    clsSecModal.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            btn.closest('.modal-window').classList.remove('visible');
+            document.body.classList.remove('no-scroll');
+            if (btn.closest('.modal-window').classList.contains('modal-window--video')) {
+                btn.closest('.modal-window').querySelector('.video-container').innerHTML = '';
+            }
+        })
+    });
+    backplates.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            btn.closest('.modal-window').classList.remove('visible');
+            document.body.classList.remove('no-scroll');
+            if (btn.closest('.modal-window').classList.contains('modal-window--video')) {
+                btn.closest('.modal-window').querySelector('.video-container').innerHTML = '';
+            }
 
+        })
+    });
+}
 //
 function check_clear_customers_all() {
     $('.case-slider__list').each(function () {

@@ -28,6 +28,22 @@
         padding-bottom: 0.65rem;
         margin-bottom: 0.2rem;
     }
+    .modal-window {
+        padding: 0.5rem;
+
+    }
+    .modal-container {
+        padding: 0.5rem;
+        border-radius: 0.2rem;
+
+        .cls {
+            margin: 0.2rem 0;
+            left: auto;
+            right: 0;
+            width: 1.4rem;
+            height: 1.4rem;
+        }
+    }
 
 }
 
